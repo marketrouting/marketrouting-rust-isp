@@ -1,0 +1,24 @@
+[package]
+name = "marketrouting-rust-isp"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0"
+
+reqwest = { version = "0.12.23", features = ["json"] }
+
+tokio = { version = "1.0", features = ["macros", "rt-multi-thread"] }
+tower-http = { version= "0.6.6", features = ["cors"] }
+axum = { version="0.8.4", features = [] }
+
+sea-orm = { version = "1.1.0", features = [ "sqlx-sqlite", "sqlx-postgres", "runtime-tokio-rustls", "macros", "runtime-tokio-native-tls" ] }
+ 
+hex = "0.4.3"
+k256 = "=0.13.4"
+rsa = { version = "0.9" }
+
+pnet = "0.35.0"
+uuid = { version = "1.18.1", features = ["v4"] }
+

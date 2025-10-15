@@ -1,0 +1,20 @@
+[tasks.watch]
+script = "cargo watch -x run -- "
+args = ["${CARGO_MAKE_ARG1}"]
+
+[tasks.dev]
+script = "dotenv cargo make watch -- "
+args = ["${CARGO_MAKE_ARG1}"]
+
+[tasks.cargo-build]
+script = "cargo build --release"
+
+[tasks.run]
+dependencies = ["cargo-build"]
+script = "target/release/wingedcap-server"
+
+[tasks.build-local]
+script = "dotenv cargo make cargo-build"
+
+[tasks.run-local]
+script = "dotenv cargo make run"
